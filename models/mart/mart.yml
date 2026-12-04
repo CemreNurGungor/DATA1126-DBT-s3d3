@@ -1,0 +1,11 @@
+version: 2
+
+models:
+  - name: finance_days
+    description: "Günlük finans özeti - finans ekibi her sabah kullanır"
+    columns:
+      - name: date_date
+        description: "Primary key"
+        data_tests:
+          - unique
+          - not_null
