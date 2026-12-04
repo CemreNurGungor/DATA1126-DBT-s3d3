@@ -1,11 +1,48 @@
 version: 2
 
 models:
-  - name: agg_prods
-    description: ccc
+  - name: int_orders_margin
+    description: "Sipariş bazında ciro, alış maliyeti ve marj (sales + product)"
     columns:
-      - name: products_id
-        description: primary key
+      - name: orders_id
+        description: "Primary key"
         data_tests:
           - unique
+          - not_null
+      - name: date_date
+        description: "Sipariş tarihi"
+        data_tests:
+          - not_null
+      - name: qty
+        description: "Siparişteki toplam ürün adedi"
+      - name: turnover
+        description: "Sipariş cirosu"
+        data_tests:
+          - not_null
+      - name: purchase_cost
+        description: "Toplam alış maliyeti (qty * purchase_price)"
+      - name: margin
+        description: "turnover - purchase_cost"
+
+  - name: int_orders_operational
+    description: "Sipariş bazında operasyonel marj (int_orders_margin + ship)"
+    columns:
+      - name: orders_id
+        description: "Primary key"
+        data_tests:
+          - unique
+          - not_null
+      - name: date_date
+        description: "Sipariş tarihi"
+      - name: margin
+        description: "Ürün marjı"
+      - name: shipping_fee
+        description: "Müşteriden alınan kargo ücreti"
+      - name: log_cost
+        description: "Lojistik maliyeti"
+      - name: ship_cost
+        description: "Kargo maliyeti"
+      - name: operational_margin
+        description: "margin + shipping_fee - log_cost - ship_cost"
+        data_tests:
           - not_null

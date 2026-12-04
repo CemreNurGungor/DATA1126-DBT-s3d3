@@ -1,16 +1,36 @@
 version: 2
 
 sources:
-  - name: gw
-    schema: course16
-    description: data for gw
+  - name: raw
+    database: dbt-bq-cemre-2611
+    schema: gz_raw_data
     tables:
-      - name: prod
-        identifier: gwz_product
-        description: ürün
+      - name: sales
+        identifier: raw_gz_sales
+        description: "Satış verisi - her satır bir siparişteki bir ürün"
+        data_tests:
+          - unique:
+              column_name: "concat(cast(orders_id as string), '_', cast(pdt_id as string))"
+        columns:
+          - name: orders_id
+            data_tests:
+              - not_null
+          - name: pdt_id
+            data_tests:
+              - not_null
+
+      - name: product
+        identifier: raw_gz_product
         columns:
           - name: products_id
-            description: id of the product
-            tests:
-              - not_null
+            data_tests:
               - unique
+              - not_null
+
+      - name: ship
+        identifier: raw_gz_ship
+        columns:
+          - name: orders_id
+            data_tests:
+              - unique
+              - not_null
